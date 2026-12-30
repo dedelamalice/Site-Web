@@ -1,0 +1,407 @@
+/* ============================================================
+   Chez Dédé — feuille de style unique
+   Refait de façon moderne, en respectant le contour et les
+   images d'origine du site (bordures GIF, logo, bouton accueil).
+   ============================================================ */
+
+:root {
+  --bleu-nuit: #131c4a;      /* bleu foncé du contour */
+  --bleu: #2a3f8f;           /* bleu des motifs */
+  --bleu-clair: #eef1fb;
+  --rouge: #c0392b;
+  --texte: #22303f;
+  --blanc: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--blanc);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Structure générale : le cadre ---------- */
+
+.cadre {
+  display: grid;
+  grid-template-rows: 70px 1fr 63px;
+  min-height: 100vh;
+  background: var(--blanc);
+}
+
+/* ---------- Bandeau du haut ---------- */
+
+.bande-haut {
+  display: grid;
+  grid-template-columns: 275px 1fr 64px;
+  align-items: stretch;
+}
+
+/* Coin supérieur gauche : haut.gif, affiché à sa taille d'origine (275x70) */
+.coin-haut {
+  background: url("images/haut.gif") no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Bande horizontale du haut ; le logo Dédé s'y trouve au début,
+   exactement comme sur le site d'origine (à 3 px du haut). */
+.bande-haut .bande {
+  position: relative;
+  background: url("images/bordure_haut.gif") no-repeat;
+  background-size: 100% 100%;
+}
+
+.bande-haut .logo {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  display: block;
+  line-height: 0;
+}
+
+.bande-haut .logo img {
+  width: 197px;
+  height: 43px;
+}
+
+/* Angle supérieur droit : angle_haut.gif + bouton accueil */
+.angle-haut {
+  background: url("images/angle_haut.gif") no-repeat;
+  background-size: 100% 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+}
+
+.angle-haut img {
+  width: 42px;
+  height: 40px;
+}
+
+/* ---------- Corps : colonne gauche + contenu ---------- */
+
+.corps {
+  display: grid;
+  grid-template-columns: 63px 1fr;
+  min-height: 0;
+}
+
+.colonne-gauche {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Décor vertical supérieur (gauche.gif, 90x288).
+   Affiché à sa taille naturelle, ancré à gauche : la colonne de 63 px montre
+   la même tranche qu'à l'écran, donc le raccord avec le coin du haut est exact. */
+.decor-gauche {
+  height: 288px;
+  background: url("images/gauche.gif") no-repeat left top;
+}
+
+/* Ligne verticale fine qui descend jusqu'en bas (bordure_verticale.gif, 90x1).
+   Taille naturelle en largeur (90 px, ancrée à gauche), étirée uniquement en
+   hauteur : même rendu que le site d'origine, donc raccord exact avec le coin
+   du bas, sans décalage ni coupure. */
+.decor-ligne {
+  flex: 1;
+  background: url("images/bordure_verticale.gif") no-repeat left top;
+  background-size: 90px 100%;
+}
+
+/* ---------- Contenu central ---------- */
+
+.centre {
+  padding: 1.5rem 2rem 2rem;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Navigation */
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--bleu-clair);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.navigation a {
+  color: var(--bleu);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--bleu-clair);
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+  background: var(--bleu);
+  color: var(--blanc);
+}
+
+/* Sections */
+.section {
+  padding: 1.5rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.section h1,
+.section h2 {
+  color: var(--bleu-nuit);
+  margin-top: 0;
+}
+
+.section h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.heros {
+  background: linear-gradient(160deg, var(--bleu-nuit), var(--bleu));
+  color: var(--blanc);
+  border-radius: 14px;
+  padding: 2rem;
+  margin-bottom: 1rem;
+}
+
+.heros h1 {
+  color: var(--blanc);
+}
+
+.accroche {
+  font-size: 1.1rem;
+  max-width: 45ch;
+  opacity: 0.92;
+}
+
+/* Boutons */
+.bouton {
+  display: inline-block;
+  background: var(--rouge);
+  color: var(--blanc);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.bouton:hover,
+.bouton:focus-visible {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+/* Cartes des actualités */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.carte {
+  background: var(--bleu-clair);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+
+.carte h3 {
+  margin-top: 0;
+  color: var(--bleu);
+}
+
+/* ---------- Formulaire de contact ---------- */
+
+.formulaire {
+  display: grid;
+  gap: 1rem;
+  max-width: 520px;
+  margin-top: 1.5rem;
+}
+
+.champ {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.champ label {
+  font-weight: 600;
+  color: var(--bleu-nuit);
+}
+
+.champ input,
+.champ textarea {
+  font: inherit;
+  color: var(--texte);
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #c7cdd8;
+  border-radius: 8px;
+  background: var(--blanc);
+  width: 100%;
+}
+
+.champ input:focus,
+.champ textarea:focus {
+  outline: 2px solid var(--bleu);
+  border-color: var(--bleu);
+}
+
+.champ textarea {
+  resize: vertical;
+}
+
+.formulaire button {
+  justify-self: start;
+  border: none;
+  cursor: pointer;
+}
+
+.note-formulaire {
+  font-size: 0.85rem;
+  color: #6b7686;
+  margin: 0;
+}
+
+/* ---------- Fenêtre popup de contact ---------- */
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.bouton-bleu {
+  background: var(--bleu);
+}
+
+.bouton-bleu:hover {
+  background: var(--bleu-nuit);
+}
+
+.modale {
+  border: 3px solid var(--bleu-nuit);
+  border-radius: 14px;
+  padding: 1.5rem;
+  width: calc(100% - 2rem);
+  max-width: 520px;
+  background: var(--blanc);
+  color: var(--texte);
+}
+
+.modale::backdrop {
+  background: rgba(19, 28, 74, 0.55);
+}
+
+.modale h2 {
+  margin-top: 0;
+  color: var(--bleu-nuit);
+}
+
+.modale .formulaire {
+  max-width: none;
+  margin-top: 0.5rem;
+}
+
+.modale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bouton-fermer {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #c7cdd8;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bleu-nuit);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-fermer:hover {
+  background: var(--bleu-clair);
+}
+
+/* Pied de page (à l'intérieur du cadre) */
+.pied {
+  border-top: 2px solid var(--bleu-clair);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  color: #6b7686;
+  text-align: center;
+}
+
+/* ---------- Bandeau du bas ---------- */
+
+.bande-bas {
+  display: grid;
+  grid-template-columns: 63px 1fr 158px;
+  align-items: stretch;
+}
+
+.angle-bas {
+  background: url("images/angle_bas.gif") no-repeat;
+  background-size: 100% 100%;
+}
+
+.bande-bas .bande {
+  background: url("images/bordure_bas.gif") no-repeat;
+  background-size: 100% 100%;
+}
+
+.coin-bas {
+  background: url("images/bas1.gif") no-repeat;
+  background-size: 100% 100%;
+}
+
+/* ---------- Petits écrans ---------- */
+
+@media (max-width: 640px) {
+  /* Le coin et la bande se partagent la largeur, le logo reste visible */
+  .bande-haut {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 64px;
+  }
+
+  .bande-haut .logo img {
+    width: min(197px, 100%);
+    height: auto;
+  }
+
+  .corps {
+    grid-template-columns: 34px 1fr;
+  }
+
+  .decor-gauche {
+    height: 200px;
+  }
+
+  .centre {
+    padding: 1rem;
+  }
+
+  .bande-bas {
+    grid-template-columns: 63px 1fr minmax(80px, 158px);
+  }
+}

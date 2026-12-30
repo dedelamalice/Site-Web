@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bienvenue Chez Dédé ." />
+  <title>Chez DéDé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <!-- Ornements des coins -->
+    <svg class="corner-svg tl" width="215" height="180" viewBox="0 0 215 180" aria-hidden="true">
+      <defs>
+        <linearGradient id="gradTL" x1="250" y1="0" x2="0" y2="180" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="var(--accent-light)"/>
+          <stop offset="1" stop-color="var(--accent-deep)"/>
+        </linearGradient>
+      </defs>
+      <path d="M 195 13 L 31 13 A 18 18 0 0 0 13 31 L 13 167"
+            fill="none" stroke="url(#gradTL)" stroke-width="26" stroke-linecap="round"/>
+    </svg>
+    <svg class="corner-svg br" width="140" height="60" viewBox="0 0 140 60" aria-hidden="true">
+      <defs>
+        <linearGradient id="gradBR" x1="0" y1="180" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="var(--accent-light)"/>
+          <stop offset="1" stop-color="var(--accent-deep)"/>
+        </linearGradient>
+      </defs>
+      <path d="M 13 47 L 112 47 A 14 14 0 0 0 126 33 L 126 13"
+            fill="none" stroke="url(#gradBR)" stroke-width="16" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Capuchons des lignes -->
+    <div class="line-cap"></div>
+    <div class="bottom-cap"></div>
+
+    <!-- Logo -->
+    <img class="logo logo-top" src="dede.gif" alt="Chez DéDé">
+    <img class="logo logo-bottom" src="dede.gif" alt="Chez DéDé">
+
+    <!-- Bouton pour changer de mode -->
+    <button id="modeBtn" aria-label="Changer de mode" title="Mode sombre / clair">🌙</button>
+
+    <!-- Contenu (repris de l'ancien site, sans son contour GIF) -->
+    <main class="content" id="centre">
+
+      <nav class="navigation" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#actualites">Actualités</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <section id="accueil" class="section heros">
+        <h1>Bienvenue chez DéDé</h1>
+        <p class="accroche">L'univers de <strong>Dédé de la Malice</strong> : son humour, ses histoires et ses surprises.</p>
+        <a class="bouton" href="#apropos">Découvrir</a>
+      </section>
+
+      <section id="apropos" class="section">
+        <h2>À propos</h2>
+        <p>
+          Chez DéDé, on partage l'univers de Dédé de la Malice. Retrouvez ici
+          les dernières nouvelles, les histoires et tout ce qui fait la
+          magie de DéDé.
+        </p>
+      </section>
+
+      <section id="actualites" class="section">
+        <h2>Actualités</h2>
+        <div class="cartes">
+          <article class="carte">
+            <h3>Bientôt ici</h3>
+            <p>Les dernières actualités de DéDé arriveront dans cet espace.</p>
+          </article>
+          <article class="carte">
+            <h3>Histoires</h3>
+            <p>Les meilleures histoires de Dédé de la Malice seront publiées ici.</p>
+          </article>
+          <article class="carte">
+            <h3>Photos</h3>
+            <p>Un espace photo sera bientôt ajouté au site.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h2>Contact</h2>
+        <p>Une question, une histoire à partager ? Écrivez-moi :</p>
+        <p class="contact-actions">
+          <button type="button" class="bouton bouton-bleu" id="ouvrir-contact">Me contacter</button>
+        </p>
+      </section>
+
+      <footer class="pied">
+        <p>© Chez DéDé — 2027</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Fenêtre popup du formulaire de contact -->
+  <dialog id="modale-contact" class="modale" aria-labelledby="titre-modale">
+    <form id="formulaire-contact" class="formulaire" novalidate>
+      <h2 id="titre-modale">Me contacter</h2>
+
+      <div class="champ">
+        <label for="contact-nom">Votre nom</label>
+        <input type="text" id="contact-nom" name="nom" required maxlength="100" />
+      </div>
+      <div class="champ">
+        <label for="contact-email">Votre email</label>
+        <input type="email" id="contact-email" name="email" required />
+      </div>
+      <div class="champ">
+        <label for="contact-sujet">Sujet</label>
+        <input type="text" id="contact-sujet" name="sujet" maxlength="150" />
+      </div>
+      <div class="champ">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="5" required maxlength="2000"></textarea>
+      </div>
+
+      <div class="modale-actions">
+        <button type="submit" class="bouton">Envoyer le message</button>
+        <button type="button" class="bouton-fermer" id="fermer-contact">Fermer</button>
+      </div>
+      <p class="note-formulaire">
+        Une fenêtre de mail va s'ouvrir avec votre message déjà écrit.
+      </p>
+    </form>
+  </dialog>
+
+  <script>
+    // ---------- Bouton : changer de mode clair / sombre ----------
+    const btn = document.getElementById('modeBtn');
+    btn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      btn.textContent = dark ? '☀️' : '🌙';
+    });
+
+    // ============================================================
+    //  ▼▼▼  REMPLACEZ ICI VOTRE ADRESSE EMAIL PERSONNELLE  ▼▼▼
+    const EMAIL_DESTINATAIRE = "votre-adresse@exemple.fr";
+    //  ▲▲▲  ▲▲▲  (ex. "mon.pseudo@gmail.com", guillemets compris)
+    // ============================================================
+
+    const modaleContact = document.getElementById("modale-contact");
+
+    // Ouverture de la popup au clic sur le bouton « Me contacter ».
+    document.getElementById("ouvrir-contact").addEventListener("click", function () {
+      modaleContact.showModal();
+      document.getElementById("contact-nom").focus();
+    });
+
+    // Fermeture par le bouton « Fermer ».
+    document.getElementById("fermer-contact").addEventListener("click", function () {
+      modaleContact.close();
+    });
+
+    // Clic sur la zone sombre autour de la fenêtre = fermeture.
+    modaleContact.addEventListener("click", function (evenement) {
+      if (evenement.target === modaleContact) modaleContact.close();
+    });
+
+    document.getElementById("formulaire-contact").addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      const nom = document.getElementById("contact-nom").value.trim();
+      const email = document.getElementById("contact-email").value.trim();
+      const sujet = document.getElementById("contact-sujet").value.trim();
+      const message = document.getElementById("contact-message").value.trim();
+
+      // Petits contrôles avant l'envoi.
+      if (!nom || !email || !message) {
+        alert("Merci de remplir au moins votre nom, votre email et votre message.");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("L'adresse email ne semble pas valide.");
+        return;
+      }
+
+      const corps =
+        "Nom : " + nom + "\n" +
+        "Email : " + email + "\n\n" +
+        message + "\n";
+
+      const objet = sujet ? "Contact du site — " + sujet : "Message du site Chez DéDé";
+
+      // Ouvre le logiciel de mail avec le message déjà rédigé.
+      window.location.href =
+        "mailto:" + EMAIL_DESTINATAIRE +
+        "?subject=" + encodeURIComponent(objet) +
+        "&body=" + encodeURIComponent(corps);
+
+      modaleContact.close();
+    });
+  </script>
+</body>
+</html>
