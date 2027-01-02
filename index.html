@@ -146,7 +146,11 @@
     // ---------- Bouton : changer de mode clair / sombre ----------
     const btn = document.getElementById('modeBtn');
     const themeKey = 'chez-dede-theme';
-    if (localStorage.getItem(themeKey) === 'dark') document.documentElement.classList.add('dark');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const savedTheme = localStorage.getItem(themeKey);
+    if (savedTheme === 'dark' || (savedTheme === null && systemTheme.matches)) {
+      document.documentElement.classList.add('dark');
+    }
     function syncThemeButton() {
       const dark = document.documentElement.classList.contains('dark');
       btn.textContent = dark ? '☀️' : '🌙';
@@ -154,6 +158,11 @@
       btn.title = dark ? 'Activer le mode clair' : 'Activer le mode sombre';
     }
     syncThemeButton();
+    systemTheme.addEventListener('change', (event) => {
+      if (localStorage.getItem(themeKey) !== null) return;
+      document.documentElement.classList.toggle('dark', event.matches);
+      syncThemeButton();
+    });
     btn.addEventListener('click', () => {
       const dark = document.documentElement.classList.toggle('dark');
       localStorage.setItem(themeKey, dark ? 'dark' : 'light');
