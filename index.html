@@ -38,20 +38,25 @@
     <div class="bottom-cap"></div>
 
     <!-- Logo -->
-    <img class="logo logo-top" src="dede.gif" alt="Chez DéDé">
-    <img class="logo logo-bottom" src="dede.gif" alt="Chez DéDé">
-
-    <!-- Bouton pour changer de mode -->
-    <button id="modeBtn" aria-label="Changer de mode" title="Mode sombre / clair">🌙</button>
+    <header class="masthead">
+      <img class="logo logo-top" src="logo-chez-dede.svg" alt="Chez DéDé — l'univers de Dédé de la Malice">
+      <div class="header-actions">
+        <button id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-controls="navigation" aria-expanded="false">☰</button>
+        <button id="modeBtn" type="button" aria-label="Activer le mode sombre" title="Activer le mode sombre">🌙</button>
+      </div>
+    </header>
 
     <!-- Contenu (repris de l'ancien site, sans son contour GIF) -->
     <main class="content" id="centre">
 
-      <nav class="navigation" aria-label="Navigation principale">
+      <nav class="navigation" id="navigation" aria-label="Navigation principale">
+        <div class="menu-head">
+          <button type="button" id="menuClose" aria-label="Fermer le menu">✕</button>
+        </div>
         <a href="#accueil">Accueil</a>
-        <a href="#apropos">À propos</a>
         <a href="#actualites">Actualités</a>
         <a href="#contact">Contact</a>
+        <a href="#apropos">À propos</a>
       </nav>
 
       <section id="accueil" class="section heros">
@@ -97,10 +102,13 @@
 
       <footer class="pied">
         <p>© Chez DéDé — 2027</p>
+        <img class="logo-footer" src="logo-dede-embleme.svg" alt="Emblème Chez DéDé">
       </footer>
 
     </main>
   </div>
+
+  <button type="button" class="retour-haut" id="retour-haut" aria-label="Remonter en haut" title="Remonter en haut" hidden>↑</button>
 
   <!-- Fenêtre popup du formulaire de contact -->
   <dialog id="modale-contact" class="modale" aria-labelledby="titre-modale">
@@ -137,9 +145,56 @@
   <script>
     // ---------- Bouton : changer de mode clair / sombre ----------
     const btn = document.getElementById('modeBtn');
+    const themeKey = 'chez-dede-theme';
+    if (localStorage.getItem(themeKey) === 'dark') document.documentElement.classList.add('dark');
+    function syncThemeButton() {
+      const dark = document.documentElement.classList.contains('dark');
+      btn.textContent = dark ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre');
+      btn.title = dark ? 'Activer le mode clair' : 'Activer le mode sombre';
+    }
+    syncThemeButton();
     btn.addEventListener('click', () => {
       const dark = document.documentElement.classList.toggle('dark');
-      btn.textContent = dark ? '☀️' : '🌙';
+      localStorage.setItem(themeKey, dark ? 'dark' : 'light');
+      syncThemeButton();
+    });
+
+    // ---------- Menu latéral sur les petits écrans ----------
+    const menuBtn = document.getElementById('menuBtn');
+    const menuClose = document.getElementById('menuClose');
+    const navigation = document.getElementById('navigation');
+    function setMenuOpen(open) {
+      navigation.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      if (open) navigation.querySelector('a').focus();
+      else menuBtn.focus();
+    }
+    menuBtn.addEventListener('click', () => setMenuOpen(!navigation.classList.contains('is-open')));
+    menuClose.addEventListener('click', () => setMenuOpen(false));
+    navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      if (navigation.classList.contains('is-open')) setMenuOpen(false);
+    }));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navigation.classList.contains('is-open')) setMenuOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (navigation.classList.contains('is-open') && !navigation.contains(event.target) && !menuBtn.contains(event.target)) setMenuOpen(false);
+    });
+
+    // ---------- Bouton flottant pour revenir en haut ----------
+    const retourHaut = document.getElementById('retour-haut');
+    function syncRetourHaut() {
+      retourHaut.hidden = window.scrollY < window.innerHeight * 0.5;
+    }
+    window.addEventListener('scroll', syncRetourHaut, { passive: true });
+    window.addEventListener('resize', syncRetourHaut);
+    syncRetourHaut();
+    retourHaut.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
 
     // ============================================================
